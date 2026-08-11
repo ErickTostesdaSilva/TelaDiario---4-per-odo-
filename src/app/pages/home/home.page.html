@@ -1,0 +1,216 @@
+<ion-content [fullscreen]="true">
+  <!-- Container dos Slides -->
+  <div class="container-slides">
+    <div
+      class="slides-wrapper"
+      [style.transform]="'translateX(' + (-currentSlide * 100) + '%)'"
+    >
+      <div class="slide-item">
+        <img src="assets/banners/Duna.webp" />
+      </div>
+
+      <div class="slide-item">
+        <img src="assets/banners/Justiceiro.webp" />
+      </div>
+
+      <div class="slide-item">
+        <img src="assets/banners/StrangerThings.webp" />
+      </div>
+    </div>
+
+    <!-- Botões de Navegação -->
+    <div class="nav-buttons-container">
+      <p
+        class="nav-buttons"
+        [class.active]="currentSlide === 0"
+        (click)="goToSlide(0)"
+        fill="clear"
+      ></p>
+      <p
+        class="nav-buttons"
+        [class.active]="currentSlide === 1"
+        (click)="goToSlide(1)"
+        fill="clear"
+      ></p>
+      <p
+        class="nav-buttons"
+        [class.active]="currentSlide === 2"
+        (click)="goToSlide(2)"
+        fill="clear"
+      ></p>
+    </div>
+  </div>
+  <!-- Container dos Slides -->
+
+  <section class="shake-discover" aria-live="polite">
+    <div class="shake-discover-header">
+      <p>Chacoalhe para descobrir</p>
+      <span>Balance o celular e receba uma sugestão surpresa.</span>
+    </div>
+
+    @if (isDiscovering()) {
+    <div class="shake-loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <span>Sorteando filme...</span>
+    </div>
+    } @else if (randomMovie(); as movie) {
+    <button class="shake-result" type="button" (click)="abrirDetalhes(movie)">
+      <img
+        [src]="movie.imagem"
+        [alt]="movie.titulo"
+        draggable="false"
+      />
+      <span>
+        <small>Filme sorteado</small>
+        {{ movie.titulo }}
+      </span>
+    </button>
+    } @else {
+    <div class="shake-empty">
+      <span>Pronto para sortear seu próximo filme.</span>
+    </div>
+    }
+  </section>
+
+  <!-- Container -->
+  <div class="container-category">
+    <!-- Filmes  -->
+    <div class="content-category">
+      <!-- Título -->
+      <div class="content-title">
+        <p>Filmes mais assistidos</p>
+      </div>
+
+      <!-- Cards -->
+      <div
+        class="content-card"
+        #carrossel1
+        (mousedown)="startDragging($event, carrossel1)"
+        (mouseleave)="stopDragging()"
+        (mouseup)="stopDragging()"
+        (mousemove)="onDragging($event)"
+        (touchstart)="startDragging($event, carrossel1)"
+        (touchend)="stopDragging()"
+        (touchmove)="onDragging($event)"
+      >
+        @for (item of filmes(); track item.titulo) {
+        <!-- Card 1 -->
+        <div class="item-card" (click)="abrirDetalhes(item)">
+          <div class="item-cover">
+            <img
+              class="item-img"
+              [src]="item.imagem"
+              [alt]="item.titulo"
+              draggable="false"
+            />
+            <div class="watched-overlay" *ngIf="isWatched(item.id)"></div>
+            <span
+              class="marcado-assistir"
+              aria-label="Marcado para assistir"
+              *ngIf="isWatched(item.id)"
+            >
+              &#10003;
+            </span>
+          </div>
+          <div class="content-name">
+            <p class="item-name">{{ item.titulo }}</p>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    <!-- Séries -->
+    <div class="content-category">
+      <!-- Título -->
+      <div class="content-title">
+        <p>Séries mais asssistidas</p>
+      </div>
+
+      <!-- Cards -->
+      <div
+        class="content-card"
+        #carrossel2
+        (mousedown)="startDragging($event, carrossel2)"
+        (mouseleave)="stopDragging()"
+        (mouseup)="stopDragging()"
+        (mousemove)="onDragging($event)"
+        (touchstart)="startDragging($event, carrossel2)"
+        (touchend)="stopDragging()"
+        (touchmove)="onDragging($event)"
+      >
+        <!-- Card -->
+        @for (item of series(); track item.titulo) {
+        <!-- Card 1 -->
+        <div class="item-card" (click)="abrirDetalhes(item)">
+          <div class="item-cover">
+            <img
+              class="item-img"
+              [src]="item.imagem"
+              [alt]="item.titulo"
+              draggable="false"
+            />
+            <div class="watched-overlay" *ngIf="isWatched(item.id)"></div>
+            <span
+              class="marcado-assistir"
+              aria-label="Marcado para assistir"
+              *ngIf="isWatched(item.id)"
+            >
+              &#10003;
+            </span>
+          </div>
+          <div class="content-name">
+            <p class="item-name">{{ item.titulo }}</p>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Animes -->
+    <div class="content-category">
+      <!-- Título -->
+      <div class="content-title">
+        <p>Animes mais assistidos</p>
+      </div>
+
+      <!-- Cards -->
+      <div
+        class="content-card"
+        #carrossel3
+        (mousedown)="startDragging($event, carrossel3)"
+        (mouseleave)="stopDragging()"
+        (mouseup)="stopDragging()"
+        (mousemove)="onDragging($event)"
+        (touchstart)="startDragging($event, carrossel3)"
+        (touchend)="stopDragging()"
+        (touchmove)="onDragging($event)"
+      >
+        <!-- Card -->
+        @for (item of animes(); track item.titulo) {
+        <div class="item-card" (click)="abrirDetalhes(item)">
+          <div class="item-cover">
+            <img
+              class="item-img"
+              [src]="item.imagem"
+              [alt]="item.titulo"
+              draggable="false"
+            />
+            <div class="watched-overlay" *ngIf="isWatched(item.id)"></div>
+            <span
+              class="marcado-assistir"
+              aria-label="Marcado para assistir"
+              *ngIf="isWatched(item.id)"
+            >
+              &#10003;
+            </span>
+          </div>
+          <div class="content-name">
+            <p class="item-name">{{ item.titulo }}</p>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  <!-- Container dos Filmes -->
+</ion-content>
